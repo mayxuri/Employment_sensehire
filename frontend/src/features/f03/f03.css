@@ -1,86 +1,164 @@
-body {
-  background: radial-gradient(circle at top, #020617, #000);
-  font-family: 'Segoe UI', sans-serif;
-}
-
-/* Container */
 .f03-container {
-  max-width: 600px;
-  margin: 60px auto;
-  padding: 30px;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 40px;
   background: linear-gradient(145deg, #0f172a, #020617);
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1px solid #1e293b;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
-}
-
-/* Title */
-.f03-container h1 {
-  text-align: center;
-  margin-bottom: 25px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
   color: #e2e8f0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Slider Box */
-.slider-box {
-  margin-bottom: 25px;
+.f03-header {
+  text-align: center;
+  margin-bottom: 40px;
 }
 
-/* Label */
-.slider-box label {
-  display: block;
-  margin-bottom: 8px;
-  color: #94a3b8;
-  text-transform: capitalize;
+.f03-header h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #f1f5f9;
 }
 
-/* Range */
-input[type="range"] {
-  width: 100%;
-  appearance: none;
-  height: 6px;
-  border-radius: 5px;
-  background: #1e293b;
-  outline: none;
-}
-
-/* Thumb */
-input[type="range"]::-webkit-slider-thumb {
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  background: #22c55e;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-/* Value text */
-.slider-box p {
-  margin-top: 5px;
-  color: #cbd5f5;
+.f03-header p {
   font-size: 14px;
+  color: #94a3b8;
 }
 
-/* Button */
-button {
+.f03-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.slider-group {
+  background: rgba(30, 41, 59, 0.5);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.slider-header label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.slider-value {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: #0f172a;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.slider-input {
   width: 100%;
-  padding: 12px;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.slider-input::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.slider-input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.slider-description {
+  font-size: 13px;
+  color: #cbd5e1;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.f03-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-save {
+  width: 100%;
+  padding: 14px;
   border-radius: 10px;
   border: none;
   background: linear-gradient(135deg, #22c55e, #4ade80);
-  color: black;
-  font-weight: 600;
+  color: #0f172a;
+  font-weight: 700;
   cursor: pointer;
-  margin-top: 10px;
+  transition: all 0.3s ease;
+  font-size: 14px;
 }
 
-button:hover {
-  transform: translateY(-1px);
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
 }
 
-/* Success */
-.success {
+.btn-save:active {
+  transform: translateY(0);
+}
+
+.success-message {
   text-align: center;
   color: #4ade80;
-  font-size: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
